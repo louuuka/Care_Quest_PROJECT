@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareQuest - Habits</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/nav.css">
+  <link rel="stylesheet" href="../styles/habits.css">
+  <script src="../scripts/deploy-config.js"></script>
+  <script src="../scripts/auth.js"></script>
+  <script src="../scripts/guest.js"></script>
+  <script src="../scripts/app.js"></script>
+</head>
+<body>
+  <iframe id="nav-iframe" src="nav.html" title="Navigation"></iframe>
+  <div class="sky">
+    <img src="../assets/images/cloud.png" class="cloud cloud1" alt="">
+    <img src="../assets/images/cloud.png" class="cloud cloud3" alt="">
+  </div>
+  <div class="page-content">
+    <div class="page-header">
+      <h1>Habit Tracker</h1>
+      <p>Tap to mark a habit done for today</p>
+    </div>
+    <div class="card" style="animation: fadeIn 0.5s ease 0.05s both;">
+      <div class="habits-grid" id="habits-grid">
+        <div class="habit-item" data-habit="Hydrate">
+          <span class="h-icon"></span>
+          <span>Hydrate</span>  
+          <span class="habit-streak" id="s-Hydrate">– days</span>
+        </div>
+        <div class="habit-item" data-habit="Move">
+          <span class="h-icon"></span>
+          <span>Move</span>
+          <span class="habit-streak" id="s-Move">– days</span>
+        </div>
+        <div class="habit-item" data-habit="Read">
+          <span class="h-icon"></span>
+          <span>Read</span>
+          <span class="habit-streak" id="s-Read">– days</span>
+        </div>
+        <div class="habit-item" data-habit="Meditate">
+          <span class="h-icon"></span>
+          <span>Meditate</span>
+          <span class="habit-streak" id="s-Meditate">– days</span>
+        </div>
+        <div class="habit-item" data-habit="EatWell">
+          <span class="h-icon"></span>
+          <span>Eat Well</span>
+          <span class="habit-streak" id="s-EatWell">– days</span>
+        </div>
+        <div class="habit-item" data-habit="Sleep">
+          <span class="h-icon"></span>
+          <span>Sleep</span>
+          <span class="habit-streak" id="s-Sleep">– days</span>
+        </div>
+        <div class="habit-item" data-habit="Journal">
+          <span class="h-icon"></span>
+          <span>Journal</span>
+          <span class="habit-streak" id="s-Journal">– days</span>
+        </div>
+        <div class="habit-item" data-habit="Sunshine">
+          <span class="h-icon"></span>
+          <span>Sunshine</span>
+          <span class="habit-streak" id="s-Sunshine">– days</span>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+  if (window.CareQuestAuth) {
+    CareQuestAuth.requireAuth({ allowGuest: true });
+  }
+
+  window.addEventListener("message", function(e) {
+    if (e.data && e.data.type === "nav-toggle") {
+      document.getElementById("nav-iframe").classList.toggle("menu-open", e.data.open);
+    }
+  });
+</script>
+</body>
+</html>

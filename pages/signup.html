@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareQuest - Sign Up 🌸</title>
+  <script src="../scripts/deploy-config.js"></script>
+  <script src="../scripts/auth.js"></script>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/signup.css">
+</head>
+<body>
+  <div class="sky-scene">
+    <div class="sun"></div>
+    <div class="cloud-track">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:5%;left:2%;width:300px">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:3%;left:22%;width:240px;opacity:0.65">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:10%;left:42%;width:370px">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:4%;left:62%;width:280px;opacity:0.68">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:8%;left:80%;width:330px">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:18%;left:14%;width:190px;opacity:0.55">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:20%;left:56%;width:210px;opacity:0.58">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:5%;left:102%;width:300px">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:3%;left:122%;width:240px;opacity:0.65">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:10%;left:142%;width:370px">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:4%;left:162%;width:280px;opacity:0.68">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:8%;left:180%;width:330px">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:18%;left:114%;width:190px;opacity:0.55">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:20%;left:156%;width:210px;opacity:0.58">
+    </div>
+  </div>
+  <div class="auth-card">
+    <a href="../index.html" class="back-link" aria-label="Back" title="Back">&lt;</a>
+    <img src="../assets/images/logo.png" alt="CareQuest logo" class="auth-logo" id="auth-logo">
+    <h2>Join CareQuest! ✨</h2>
+    <p class="sub">Your self-care journey starts here </p>
+    <div class="error-msg" id="error-msg"></div>
+<form id="signup-form">
+    <p class="av-label">Pick your avatar</p>
+    <div class="avatar-row" id="avatar-row">
+      <div class="av-opt selected" data-av="🌸">🌸</div>
+      <div class="av-opt" data-av="🌻">🌻</div>
+      <div class="av-opt" data-av="🦋">🦋</div>
+      <div class="av-opt" data-av="🌙">🌙</div>
+      <div class="av-opt" data-av="⭐">⭐</div>
+      <div class="av-opt" data-av="🍀">🍀</div>
+    </div>
+    <div class="field-group">
+      <label for="name">Full Name</label>
+      <div class="input-wrap">
+        <span class="icon">✨</span>
+        <input type="text" id="name" placeholder="Your name">
+      </div>
+    </div>
+    <div class="field-group">
+      <label for="username">Username</label>
+      <div class="input-wrap">
+        <span class="icon"></span>
+        <input type="text" id="username" placeholder="Choose a username">
+      </div>
+    </div>
+    <div class="field-group">
+      <label for="birth">Birth Date</label>
+      <div class="input-wrap">
+        <span class="icon"></span>
+        <input type="date" id="birth" style="padding-left:36px;" required>
+      </div>
+    </div>
+    <div class="field-group">
+      <label for="password">Password</label>
+      <div class="input-wrap">
+        <span class="icon"></span>
+        <input type="password" id="password" placeholder="Create a password">
+        <button class="eye-toggle" type="button"></button>
+      </div>
+      <div class="password-strength"><div class="strength-bar" id="strength-bar"></div></div>
+    </div>
+    <div class="field-group">
+      <label for="confirm">Confirm Password</label>
+      <div class="input-wrap">
+        <span class="icon"></span>
+        <input type="password" id="confirm" placeholder="Repeat your password">
+        <button class="eye-toggle" type="button"></button>
+      </div>
+    </div>
+
+  <input type="submit" value="Create My Account 🌸" class="btn-submit">
+</form>
+    <div class="divider">or</div>
+    <div class="auth-footer">
+      Already have an account? <a href="login.html">Log In 🌸</a>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    sessionStorage.removeItem('guestMode');
+    const auth = window.CareQuestAuth;
+    const frames = ['../assets/images/logo.png', '../assets/images/logosquinting.png', '../assets/images/logoeyesshut.png'];
+    let cur = 0;
+    const logo = document.getElementById('auth-logo');
+    const form = document.getElementById('signup-form');
+    const errorBox = document.getElementById('error-msg');
+    const avatarRow = document.getElementById('avatar-row');
+    const nameInput = document.getElementById('name');
+    const usernameInput = document.getElementById('username');
+    const birthInput = document.getElementById('birth');
+    const passwordInput = document.getElementById('password');
+    const confirmInput = document.getElementById('confirm');
+
+    const today = new Date();
+    const maxDobDate = new Date(Date.UTC(today.getUTCFullYear() - 6, today.getUTCMonth(), today.getUTCDate()));
+    const minDobDate = new Date(Date.UTC(today.getUTCFullYear() - 100, today.getUTCMonth(), today.getUTCDate()));
+    birthInput.max = maxDobDate.toISOString().slice(0, 10);
+    birthInput.min = minDobDate.toISOString().slice(0, 10);
+
+    avatarRow.addEventListener('click', (event) => {
+      const option = event.target.closest('.av-opt');
+      if (!option) {
+        return;
+      }
+      avatarRow.querySelectorAll('.av-opt').forEach((item) => item.classList.remove('selected'));
+      option.classList.add('selected');
+    });
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.classList.add('show');
+    }
+
+    setInterval(() => { cur = (cur + 1) % frames.length; logo.src = frames[cur]; }, 266);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.remove('show');
+
+      const displayName = nameInput.value.trim();
+      const username = usernameInput.value.trim();
+      const selectedAvatar = avatarRow.querySelector('.av-opt.selected')?.dataset.av || '🌸';
+      const birthDate = birthInput.value;
+      const password = passwordInput.value;
+      const confirm = confirmInput.value;
+
+      if (!username || !password) {
+        showError('Username and password are required.');
+        return;
+      }
+
+      if (password.length < 6) {
+        showError('Password must be at least 6 characters.');
+        return;
+      }
+
+      if (password !== confirm) {
+        showError('Passwords do not match.');
+        return;
+      }
+
+      if (!birthDate) {
+        showError('Birth date is required.');
+        return;
+      }
+
+      const parsedBirth = new Date(`${birthDate}T00:00:00Z`);
+      if (Number.isNaN(parsedBirth.getTime())) {
+        showError('Birth date is invalid.');
+        return;
+      }
+
+      const todayIso = today.toISOString().slice(0, 10);
+      if (birthDate > todayIso) {
+        showError('Birth date cannot be in the future.');
+        return;
+      }
+
+      let age = today.getUTCFullYear() - parsedBirth.getUTCFullYear();
+      const monthDiff = today.getUTCMonth() - parsedBirth.getUTCMonth();
+      if (monthDiff < 0 || (monthDiff === 0 && today.getUTCDate() < parsedBirth.getUTCDate())) {
+        age -= 1;
+      }
+      if (age < 6 || age > 100) {
+        showError('You must be between 6 and 100 years old to use CareQuest.');
+        return;
+      }
+
+      try {
+        const res = await auth.apiFetch('/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password, displayName, birthDate, avatar: selectedAvatar }),
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showError(data.error || 'Sign up failed.');
+          return;
+        }
+
+        localStorage.setItem('sessionId', data.sessionId || '');
+        localStorage.setItem('authUser', JSON.stringify(data.user));
+        window.location.href = 'dashboard.html';
+      } catch {
+        showError('Cannot reach backend. Check deploy-config.js API_BASE and backend CORS settings.');
+      }
+    });
+    </script>
+</body>
+</html>

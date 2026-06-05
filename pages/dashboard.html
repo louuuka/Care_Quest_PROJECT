@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — CareQuest</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/nav.css">
+  <link rel="stylesheet" href="../styles/dashboard.css">
+  <script src="../scripts/deploy-config.js"></script>
+  <script src="../scripts/auth.js"></script>
+  <script src="../scripts/guest.js"></script>
+  <script src="../scripts/app.js"></script>
+</head>
+<body>
+  <iframe id="nav-iframe" src="nav.html" title="Navigation"></iframe>
+  <div class="sky">
+    <img src="../assets/images/cloud.png" class="cloud cloud1" alt="">
+    <img src="../assets/images/cloud.png" class="cloud cloud2" alt="">
+    <img src="../assets/images/cloud.png" class="cloud cloud3" alt="">
+    <img src="../assets/images/cloud.png" class="cloud cloud4" alt="">
+  </div>
+  <div class="page-content">
+    <div class="greeting-banner">
+      <img src="../assets/images/logo.png" class="greeting-cat" id="greet-cat" alt="CareQuest logo">
+      <div class="greeting-text">
+        <h1 id="greeting-h1">Hello!</h1>
+        <p id="greeting-sub">Let's make today a great day.</p>
+      </div>
+      <div class="greeting-stars" id="stars">
+        <span class="reward-star">⭐</span>
+        <span class="reward-star">⭐</span>
+        <span class="reward-star">⭐</span>
+        <span class="reward-star">⭐</span>
+        <span class="reward-star">⭐</span>
+      </div>
+    </div>
+    <a class="mood-today-card" href="mood.html" id="mood-today-card">
+      <span class="mood-today-emoji" id="mood-today-emoji">🌸</span>
+      <div class="mood-today-text">
+        <strong id="mood-today-label">How are you feeling today?</strong>
+        <span id="mood-today-sub">Tap to log your mood →</span>
+      </div>
+      <span class="mood-today-arrow">›</span>
+    </a>
+    <div class="stats-row">
+      <div class="stat-chip">
+        <div class="stat-num" id="stat-streak">0</div>
+        <div class="stat-label">Day streak 🔥</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-num" id="stat-tasks">0</div>
+        <div class="stat-label">Tasks done</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-num" id="stat-habits">0</div>
+        <div class="stat-label">Habits today</div>
+      </div>
+    </div>
+    <div class="section-title">Quick access</div>
+    <div class="quick-grid">
+      <a class="quick-card" href="journal.html">
+        <span class="qc-icon"></span>
+        <span class="qc-label">Journal</span>
+        <span class="qc-sub">Write it out</span>
+      </a>
+      <a class="quick-card" href="tasks.html">
+        <span class="qc-icon"></span>
+        <span class="qc-label">Tasks</span>
+        <span class="qc-sub">Stay on track</span>
+      </a>
+      <a class="quick-card" href="habits.html">
+        <span class="qc-icon"></span>
+        <span class="qc-label">Habits</span>
+        <span class="qc-sub">Build routines</span>
+      </a>
+      <a class="quick-card" href="relax.html">
+        <span class="qc-icon"></span>
+        <span class="qc-label">Relax</span>
+        <span class="qc-sub">Breathe and unwind</span>
+      </a>
+      <a class="quick-card" href="goals.html">
+        <span class="qc-icon"></span>
+        <span class="qc-label">Goals</span>
+        <span class="qc-sub">Dream big</span>
+      </a>
+      <a class="quick-card" href="insights.html">
+        <span class="qc-icon"></span>
+        <span class="qc-label">Insights</span>
+        <span class="qc-sub">See your journey</span>
+      </a>
+    </div>
+    <div class="section-title">This week's moods</div>
+    <div class="week-strip" id="week-strip"></div>
+  </div>
+<script>
+  if (window.CareQuestAuth) {
+    CareQuestAuth.requireAuth({ allowGuest: true });
+  }
+
+  const frames = ['../assets/images/logo.png', '../assets/images/logosquinting.png', '../assets/images/logoeyesshut.png'];
+let cur = 0;
+const logo = document.getElementById('greet-cat');
+if (logo) {
+  setInterval(() => {
+    cur = (cur + 1) % frames.length;
+    logo.src = frames[cur];
+  }, 266);
+}
+  window.addEventListener("message", function(e) {
+    if (e.data && e.data.type === "nav-toggle") {
+      document.getElementById("nav-iframe").classList.toggle("menu-open", e.data.open);
+    }
+  });
+</script>
+</body>
+</html>

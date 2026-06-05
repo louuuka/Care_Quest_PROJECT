@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareQuest - Insights</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/nav.css">
+  <link rel="stylesheet" href="../styles/insights.css">
+  <script src="../scripts/deploy-config.js"></script>
+  <script src="../scripts/auth.js"></script>
+  <script src="../scripts/guest.js"></script>
+  <script src="../scripts/app.js"></script>
+</head>
+<body>
+
+  <iframe id="nav-iframe" src="nav.html" title="Navigation"></iframe>
+
+  <div class="sky">
+    <img src="../assets/images/cloud.png" class="cloud cloud2" alt="">
+    <img src="../assets/images/cloud.png" class="cloud cloud3" alt="">
+  </div>
+
+  <div class="page-content">
+    <div class="page-header">
+      <h1>Insights</h1>
+      <p>Your self-care journey at a glance</p>
+    </div>
+
+    <div class="insights-grid">
+
+      <div class="card" style="animation-delay:0.05s">
+        <h2><span class="icon">🌸</span> Mood This Week</h2>
+        <div class="mood-week" id="mood-week"></div>
+      </div>
+
+      <div class="card" style="animation-delay:0.1s">
+        <h2><span class="icon">⭐</span> Your Stats</h2>
+        <div class="big-stats" id="big-stats"></div>
+      </div>
+
+      <div class="card" style="animation-delay:0.15s; grid-column: 1 / -1">
+        <h2><span class="icon">🏆</span> Activity Last 30 Days</h2>
+        <div class="heatmap" id="heatmap"></div>
+      </div>
+
+      <div class="card" style="animation-delay:0.2s">
+        <h2><span class="icon">📈</span> Tasks Saved Per Day</h2>
+        <div class="bar-chart" id="bar-chart"></div>
+      </div>
+
+      <div class="card" style="animation-delay:0.25s">
+        <h2><span class="icon">📓</span> Journal History</h2>
+        <div id="journal-history"></div>
+      </div>
+
+    </div>
+  </div>
+<script>
+  if (window.CareQuestAuth) {
+    CareQuestAuth.requireAuth({ allowGuest: true });
+  }
+
+  window.addEventListener("message", function(e) {
+    if (e.data && e.data.type === "nav-toggle") {
+      document.getElementById("nav-iframe").classList.toggle("menu-open", e.data.open);
+    }
+  });
+</script>
+</body>
+</html>

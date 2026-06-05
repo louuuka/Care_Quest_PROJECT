@@ -1,0 +1,198 @@
+.page-content { 
+  padding: 100px 20px 40px; 
+  max-width: 1000px; 
+  margin: 0 auto; 
+}
+.page-header { 
+  text-align: center; 
+  margin-bottom: 28px; 
+  animation: fadeIn 0.5s ease both; 
+}
+.page-header h1 { 
+  font-size: 30px; 
+  color: var(--sky-dark); 
+}
+.page-header p  { 
+  font-size: 14px; 
+  color: var(--sage-light); 
+  margin-top: 4px; 
+}
+
+.insights-grid { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 18px; 
+}
+@media (max-width: 640px) { .insights-grid { grid-template-columns: 1fr; } }
+
+.mood-week { 
+  display: flex; 
+  gap: 6px; 
+  justify-content: space-between; 
+}
+.mood-day-col { 
+  flex: 1; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  gap: 6px; 
+}
+.mood-day-label { 
+  font-size: 11px; 
+  color: var(--sage-light); 
+}
+.mood-day-emoji {
+  font-size: 24px; 
+  width: 42px; 
+  height: 42px;
+  background: var(--cream); 
+  border: 1.5px solid rgba(129,130,99,0.15);
+  border-radius: 12px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+}
+.mood-day-emoji.has-mood { 
+  border-color: var(--sky-dark); 
+  background: rgba(168,231,234,0.12); 
+}
+
+.bar-chart { 
+  display: flex; 
+  align-items: stretch; 
+  gap: 8px; 
+  height: 120px; 
+  padding-top: 12px; 
+}
+.bar-col { 
+  flex: 1; 
+  height: 100%;
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  gap: 4px; 
+}
+.bar-track  { 
+  width: 100%; 
+  height: 100%;
+  flex: 1; 
+  display: flex; 
+  align-items: flex-end; 
+}
+.bar-fill {
+  width: 100%; 
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, var(--sky-dark), var(--sky));
+  transition: height 0.6s ease; 
+  min-height: 2px;
+}
+.bar-label  { 
+  font-size: 11px; 
+  color: var(--sage-light); 
+}
+
+.heatmap { 
+  display: flex; 
+  gap: 4px; 
+  flex-wrap: wrap; 
+}
+.heat-cell {
+  width: 28px; 
+  height: 28px; 
+  border-radius: 6px;
+  border: 1.5px solid rgba(129,130,99,0.12);
+  background: rgba(129,130,99,0.07);
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  font-size: 11px; 
+  color: var(--sage-light);
+  cursor: default; 
+  transition: transform 0.1s;
+}
+.heat-cell:hover { transform: scale(1.15); }
+.heat-0 { background: rgba(129,130,99,0.07); }
+.heat-1 { background: rgba(168,231,234,0.25); border-color: rgba(109,205,210,0.3); }
+.heat-2 { background: rgba(168,231,234,0.45); border-color: rgba(109,205,210,0.5); color: #2a5f62; }
+.heat-3 { background: rgba(109,205,210,0.6);  border-color: var(--sky-dark); color: #1a4a4e; font-weight: 700; }
+
+.big-stats { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 10px; 
+}
+.bstat {
+  background: var(--cream); 
+  border: 1.5px solid rgba(129,130,99,0.15);
+  border-radius: 14px; 
+  padding: 14px; 
+  text-align: center;
+}
+.bstat .num { 
+  font-size: 28px; 
+  font-weight: 800; 
+  color: var(--sky-dark); 
+}
+.bstat .lbl { 
+  font-size: 12px; 
+  color: var(--sage-light); 
+}
+
+.journal-entry {
+  background: var(--cream); 
+  border: 1.5px solid rgba(129,130,99,0.15);
+  border-radius: 12px; 
+  padding: 14px; 
+  margin-bottom: 10px;
+  cursor: pointer; 
+  transition: all 0.2s;
+}
+
+#journal-history {
+  max-height: 400px;
+  max-width: 600px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+#journal-history::-webkit-scrollbar {
+  width: 6px;
+}
+
+#journal-history::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#journal-history::-webkit-scrollbar-thumb {
+  background: rgba(109,205,210,0.3);
+  border-radius: 3px;
+}
+
+#journal-history::-webkit-scrollbar-thumb:hover {
+  background: rgba(109,205,210,0.5);
+}
+.journal-entry:hover { 
+  border-color: var(--sky-dark); 
+  transform: translateX(4px); 
+}
+.journal-date-hdr { 
+  font-size: 12px; 
+  color: var(--sage-light); 
+  margin-bottom: 6px; 
+}
+.journal-preview  { 
+  font-size: 13px; 
+  color: var(--sage); 
+  line-height: 1.5; 
+}
+.journal-full {
+  display: none; 
+  margin-top: 10px; 
+  font-size: 13px; 
+  color: var(--sage);
+  line-height: 1.7; 
+  border-top: 1px solid rgba(129,130,99,0.12);
+  padding-top: 10px; 
+  white-space: pre-wrap;
+}
+.journal-entry.open .journal-full { display: block; }

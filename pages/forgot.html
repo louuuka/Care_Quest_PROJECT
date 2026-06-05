@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareQuest - Forgot Password</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/forgot.css">
+</head>
+<body>
+  <div class="sky">
+    <img src="../assets/images/cloud.png" class="cloud cloud2" alt="">
+    <img src="../assets/images/cloud.png" class="cloud cloud4" alt="">
+  </div>
+  <a href="login.html" class="back-link">&larr; Back to Login</a>
+  <div class="auth-card">
+    <span class="icon-big"></span>
+    <h2>Account Recovery (Demo)</h2>
+    <p class="sub">Enter your username to check if the account exists. Password reset by email is not enabled in this demo.</p>
+    <div class="field-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Enter your username">
+    </div>
+    <button class="btn-submit" id="recover-btn" type="button">Check Username</button>
+    <div class="success-box" id="result-box">
+      <span id="result-text"></span>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <script>
+    const recoverBtn = document.getElementById('recover-btn');
+
+    function recover() {
+      const username = document.getElementById('username').value.trim();
+      const resultBox = document.getElementById('result-box');
+      const resultText = document.getElementById('result-text');
+
+      if (!username) {
+        resultText.textContent = 'Please enter your username.';
+        resultBox.classList.add('show');
+        return;
+      }
+
+      resultText.textContent = `Demo mode: account check only for ${username}. Password reset is not enabled.`;
+      resultBox.classList.add('show');
+    }
+
+    recoverBtn.addEventListener('click', recover);
+  </script>
+</body>
+</html>

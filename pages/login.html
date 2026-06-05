@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareQuest - Log In 🌸</title>
+  <script src="../scripts/deploy-config.js"></script>
+  <script src="../scripts/auth.js"></script>
+  <link rel="stylesheet" href="../styles/style.css">
+  <style>
+    body {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .auth-card {
+      background: rgba(255,250,242,0.92);
+      border: 2px solid rgba(129,130,99,0.18);
+      border-radius: 28px;
+      position: relative;
+      padding: 32px 42px 44px;
+      width: 360px;
+      box-shadow: 0 16px 50px rgba(129,130,99,0.2);
+      backdrop-filter: blur(14px);
+      text-align: center;
+      animation: fadeIn 0.5s ease both;
+    }
+    .auth-logo {
+      width: 80px; height: 80px;
+      object-fit: contain;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 4px 12px rgba(129,130,99,0.2));
+    }
+    .auth-card h2 {
+      font-size: 28px;
+      color: var(--sky-dark);
+      margin-bottom: 6px;
+    }
+    .auth-card p.sub {
+      font-size: 13px;
+      color: var(--sage-light);
+      margin-bottom: 26px;
+    }
+    .field-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sage);
+      margin-bottom: 5px;
+      padding-left: 4px;
+    }
+    .input-wrap {
+      position: relative;
+    }
+    .input-wrap .icon {
+      position: absolute;
+      left: 12px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      pointer-events: none;
+    }
+    .input-wrap input {
+      padding-left: 38px;
+    }
+    .eye-toggle {
+      position: absolute;
+      right: 12px; top: 50%;
+      transform: translateY(-50%);
+      background: none; border: none;
+      cursor: pointer; font-size: 16px;
+      color: var(--sage-light);
+      transition: color 0.2s;
+    }
+    .eye-toggle:hover { color: var(--sage); }
+    .forgot {
+      text-align: right;
+      margin-top: 4px;
+    }
+    .forgot a {
+      font-size: 11px;
+      color: var(--sage-light);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .forgot a:hover { color: var(--sage); }
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 12px;
+      background: var(--sky);
+      border: 2px solid var(--sky-dark);
+      color: #2a5f62;
+      font-family: var(--font);
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 22px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(168,231,234,0.4);
+    }
+    .btn-submit:hover {
+      background: var(--sky-dark);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(109,205,210,0.4);
+    }
+    .btn-submit:active { transform: translateY(0); }
+    .divider {
+      display: flex; align-items: center; gap: 10px;
+      margin: 20px 0;
+      color: var(--sage-light);
+      font-size: 12px;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(129,130,99,0.2);
+    }
+    .auth-footer {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--sage-light);
+    }
+    .auth-footer a {
+      color: var(--sage);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .auth-footer a:hover { text-decoration: underline; }
+    .error-msg {
+      display: none;
+      background: rgba(247,184,154,0.25);
+      border: 1.5px solid var(--peach);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #c0612a;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .error-msg.show { display: block; animation: fadeIn 0.3s ease; }
+    .back-link {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--sage-light);
+      text-decoration: none;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0;
+      margin: 0;
+      border-radius: 50%;
+      background: rgba(255,250,242,0.8);
+      border: 1.5px solid rgba(129,130,99,0.2);
+      box-shadow: 0 2px 8px rgba(129,130,99,0.12);
+      transition: all 0.2s;
+    }
+    .back-link:hover {
+      color: var(--sage);
+      background: var(--blush);
+      transform: scale(1.06);
+    }
+    .sky-scene {
+      position: fixed; inset: 0;
+      background: linear-gradient(180deg, #87CEEB 0%, #b8ecef 45%, #d4f1ee 75%, #FFFAF2 100%);
+      overflow: hidden; z-index: 0;
+    }
+    .sun {
+      position: absolute; top: 44px; right: 130px;
+      width: 68px; height: 68px;
+      background: radial-gradient(circle, #ffe066 60%, rgba(255,224,102,0) 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 40px 20px rgba(255,224,102,0.38);
+      animation: sunPulse 4s ease-in-out infinite;
+    }
+    @keyframes sunPulse {
+      0%,100% { box-shadow: 0 0 40px 20px rgba(255,224,102,0.38); }
+      50%      { box-shadow: 0 0 60px 30px rgba(255,224,102,0.55); }
+    }
+    .cloud-track {
+      position: absolute; top: 0; left: 0;
+      width: 200%; height: 100%;
+      animation: skyScroll 28s linear infinite;
+      will-change: transform;
+    }
+    @keyframes skyScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .sky-cloud { position: absolute; opacity: 0.8; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div class="sky-scene">
+    <div class="sun"></div>
+    <div class="cloud-track">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:5%;left:2%;width:300px">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:3%;left:22%;width:240px;opacity:0.65">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:10%;left:42%;width:370px">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:4%;left:62%;width:280px;opacity:0.68">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:8%;left:80%;width:330px">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:18%;left:14%;width:190px;opacity:0.55">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:20%;left:56%;width:210px;opacity:0.58">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:5%;left:102%;width:300px">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:3%;left:122%;width:240px;opacity:0.65">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:10%;left:142%;width:370px">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:4%;left:162%;width:280px;opacity:0.68">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:8%;left:180%;width:330px">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:18%;left:114%;width:190px;opacity:0.55">
+      <img src="../assets/images/cloud.png" class="sky-cloud" style="top:20%;left:156%;width:210px;opacity:0.58">
+    </div>  
+  </div>
+  <div class="auth-card">
+    <a href="../index.html" class="back-link" aria-label="Back" title="Back">&lt;</a>
+    <img src="../assets/images/logo.png" alt="CareQuest logo" class="auth-logo" id="auth-logo">
+    <h2>Welcome Back!</h2>
+    <p class="sub">Your self-care journey continues here 🌸</p>
+    <div class="error-msg" id="error-msg">
+       Please fill in all fields correctly!
+    </div>
+      <form id="login-form">
+    <div class="field-group">
+      <label for="username">Username</label>
+      <div class="input-wrap">
+        <span class="icon"></span>
+        <input type="text" id="username" placeholder="Your username" autocomplete="username">
+      </div>
+    </div>
+    <div class="field-group">
+      <label for="password">Password</label>
+      <div class="input-wrap">
+        <span class="icon"></span>
+        <input type="password" id="password" placeholder="Your password" autocomplete="current-password">
+      </div>
+      <div class="forgot"><a href="forgot.html">Forgot password?</a></div>
+    </div>
+    <input type="submit" value=" Log In 🌸" class="btn-submit">
+      </form>
+    <div class="divider">or</div>
+    <div class="auth-footer">
+      No account yet? <a href="signup.html">Sign Up </a>
+    </div>
+  </div>
+  <script>
+    sessionStorage.removeItem('guestMode');
+    const auth = window.CareQuestAuth;
+    const frames = ['../assets/images/logo.png', '../assets/images/logosquinting.png', '../assets/images/logoeyesshut.png'];
+    let cur = 0;
+    const logo = document.getElementById('auth-logo');
+    const form = document.getElementById('login-form');
+    const errorBox = document.getElementById('error-msg');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.classList.add('show');
+    }
+
+    setInterval(() => { cur = (cur + 1) % frames.length; logo.src = frames[cur]; }, 266);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.remove('show');
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username || !password) {
+        showError('Please enter both username and password.');
+        return;
+      }
+
+      try {
+        const res = await auth.apiFetch('/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showError(data.error || 'Login failed.');
+          return;
+        }
+
+        localStorage.setItem('sessionId', data.sessionId || '');
+        localStorage.setItem('authUser', JSON.stringify(data.user));
+        window.location.href = 'dashboard.html';
+      } catch {
+        showError('Cannot reach backend. Check deploy-config.js API_BASE and backend CORS settings.');
+      }
+    });
+    </script>
+</body>
+</html>

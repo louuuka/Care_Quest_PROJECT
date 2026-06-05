@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareQuest - Mood</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/nav.css">
+  <link rel="stylesheet" href="../styles/mood.css">
+  <script src="../scripts/deploy-config.js"></script>
+  <script src="../scripts/auth.js"></script>
+  <script src="../scripts/guest.js"></script>
+  <script src="../scripts/app.js"></script>
+</head>
+<body>
+  <iframe id="nav-iframe" src="nav.html" title="Navigation"></iframe>
+  <div class="sky">
+    <img src="../assets/images/cloud.png" class="cloud cloud2" alt="">
+    <img src="../assets/images/cloud.png" class="cloud cloud4" alt="">
+  </div>
+  <div class="page-content">
+    <div class="page-header">
+      <h1>🌸 Mood Check-In</h1>
+      <p>How are you feeling today?</p>
+    </div>
+    <div class="card" style="animation: fadeIn 0.5s ease 0.05s both;">
+      <div class="mood-row">
+        <button class="mood-btn" data-mood="amazing" type="button"><span class="emoji">😄</span>Amazing</button>
+        <button class="mood-btn" data-mood="good" type="button">   <span class="emoji">🙂</span>Good</button>
+        <button class="mood-btn" data-mood="meh" type="button">    <span class="emoji">😐</span>Meh</button>
+        <button class="mood-btn" data-mood="sad" type="button">    <span class="emoji">😢</span>Sad</button>
+        <button class="mood-btn" data-mood="anxious" type="button"><span class="emoji">😰</span>Anxious</button>
+      </div>
+      <textarea class="mood-note" id="mood-note" placeholder="What's on your mind today?"></textarea>
+      <button class="card-btn" id="save-mood-btn" type="button">Save Mood ✓</button>
+      <div class="mood-history" id="mood-history"></div>
+    </div>
+  </div>
+<script>
+  if (window.CareQuestAuth) {
+    CareQuestAuth.requireAuth({ allowGuest: true });
+  }
+
+  window.addEventListener("message", function(e) {
+    if (e.data && e.data.type === "nav-toggle") {
+      document.getElementById("nav-iframe").classList.toggle("menu-open", e.data.open);
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+
+
+.page-content {
+  padding: 100px 20px 48px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.greeting-banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+  animation: fadeIn 0.5s ease both;
+}
+.greeting-cat {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px var(--shadow));
+  flex-shrink: 0;
+}
+.greeting-text h1 { font-size: clamp(20px, 4vw, 28px); color: var(--sky-dark); }
+.greeting-text p  { font-size: 13px; color: var(--sage-light); margin-top: 3px; }
+.greeting-stars { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+.reward-star {
+  font-size: 20px;
+  filter: grayscale(1) opacity(0.3);
+  transition: filter 0.3s, transform 0.3s;
+}
+.reward-star.earned { filter: none; animation: starPop 0.4s ease both; }
+@media (max-width: 480px) { .greeting-stars { display: none; } }
+
+.mood-today-card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; margin-bottom: 20px;
+  background: rgba(168,231,234,0.18);
+  border: 2px solid rgba(109,205,210,0.28);
+  border-radius: 14px;
+  animation: fadeIn 0.5s ease 0.05s both;
+  cursor: pointer; text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.mood-today-card:hover { background: rgba(168,231,234,0.32); transform: translateY(-2px); }
+.mood-today-emoji { font-size: 28px; }
+.mood-today-text { flex: 1; }
+.mood-today-text strong { font-size: 15px; color: var(--sky-dark); display: block; }
+.mood-today-text span   { font-size: 12px; color: var(--sage-light); }
+.mood-today-arrow { font-size: 18px; color: var(--sage-light); }
+
+.stats-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin-bottom: 24px;
+  animation: fadeIn 0.5s ease 0.1s both;
+}
+.stat-chip {
+  background: rgba(255,250,242,0.88);
+  border: 2px solid rgba(129,130,99,0.18);
+  border-radius: 14px; padding: 14px 10px;
+  text-align: center;
+  box-shadow: 0 4px 16px var(--shadow);
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s;
+}
+.stat-chip:hover { transform: translateY(-2px); }
+.stat-chip .stat-num   { font-size: 26px; font-weight: 800; color: var(--sky-dark); line-height: 1; }
+.stat-chip .stat-label { font-size: 11px; color: var(--sage-light); margin-top: 4px; }
+
+.section-title {
+  font-size: 13px; color: var(--sage-light); text-transform: uppercase;
+  letter-spacing: 1px; margin-bottom: 12px;
+  animation: fadeIn 0.5s ease 0.15s both;
+}
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px; margin-bottom: 28px;
+  animation: fadeIn 0.5s ease 0.2s both;
+}
+.quick-card {
+  background: rgba(255,250,242,0.88);
+  border: 2px solid rgba(129,130,99,0.18);
+  border-radius: 16px; padding: 18px 12px;
+  text-align: center; text-decoration: none; color: var(--sage);
+  box-shadow: 0 4px 16px var(--shadow);
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.quick-card:hover {
+  transform: translateY(-4px);
+  background: var(--blush);
+  border-color: var(--sage-light);
+}
+.quick-card .qc-icon  { font-size: 30px; }
+.quick-card .qc-label { font-size: 13px; font-weight: 700; }
+.quick-card .qc-sub   { font-size: 10.5px; color: var(--sage-light); }
+
+.week-strip {
+  display: flex; gap: 6px; justify-content: space-between;
+  animation: fadeIn 0.5s ease 0.25s both;
+}
+.week-day {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; gap: 4px;
+}
+.week-day .wd-label { font-size: 10px; color: var(--sage-light); }
+.week-day .wd-dot {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid rgba(129,130,99,0.2);
+  background: var(--cream);
+  font-size: 16px; display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s;
+}
+.week-day .wd-dot:hover { transform: scale(1.15); }
+.week-day.today .wd-dot {
+  border-color: var(--sky-dark);
+  background: rgba(168,231,234,0.2);
+  box-shadow: 0 0 0 3px rgba(109,205,210,0.2);
+}

@@ -1,0 +1,96 @@
+.page-content { 
+  padding: 100px 20px 40px; 
+  max-width: 600px; 
+  margin: 0 auto; 
+}
+.page-header { 
+  text-align: center; 
+  margin-bottom: 28px; 
+  animation: fadeIn 0.5s ease both; 
+}
+.page-header h1 { 
+  font-size: 30px; 
+  color: var(--sky-dark); 
+}
+.page-header p { 
+  font-size: 14px; 
+  color: var(--sage-light); 
+  margin-top: 4px; 
+}
+
+.task-list { 
+  list-style: none; 
+  margin-bottom: 14px; 
+}
+.task-item {
+  display: flex; 
+  align-items: center; 
+  gap: 10px;
+  padding: 10px 4px;
+  border-bottom: 1px solid rgba(129,130,99,0.1);
+}
+.task-check {
+  width: 24px; 
+  height: 24px;
+  border: 2px solid var(--sage-light); 
+  border-radius: 6px;
+  cursor: pointer; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  font-size: 14px; 
+  flex-shrink: 0; 
+  transition: all 0.2s; 
+  background: var(--cream);
+}
+.task-check.done { 
+  background: var(--blush); 
+  border-color: var(--sky-dark); 
+  color: #2a5f62; 
+}
+.task-label { 
+  font-size: 14px; 
+  transition: all 0.2s; 
+  flex: 1; 
+}
+.task-label.done { 
+  text-decoration: line-through; 
+  color: var(--sage-light); 
+}
+.task-del {
+  background: none; 
+  border: none; 
+  cursor: pointer;
+  font-size: 16px; 
+  opacity: 0.4; 
+  transition: opacity 0.2s; 
+  padding: 0 4px;
+}
+.task-del:hover { opacity: 1; }
+
+.task-add { 
+  display: flex; 
+  gap: 8px; 
+  margin-top: 4px; 
+}
+.task-input { flex: 1; }
+.task-add-btn {
+  width: 38px; 
+  height: 38px;
+  border: 2px solid var(--sage-light); 
+  border-radius: 10px;
+  background: var(--blush); 
+  font-size: 22px; 
+  cursor: pointer;
+  transition: all 0.2s; 
+  flex-shrink: 0;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  color: var(--sage); 
+  font-family: var(--font);
+}
+.task-add-btn:hover { 
+  background: var(--sage); 
+  color: var(--cream); 
+}

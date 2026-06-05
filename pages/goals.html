@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareQuest - My Goals</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/nav.css">
+  <link rel="stylesheet" href="../styles/goals.css">
+  <script src="../scripts/deploy-config.js"></script>
+  <script src="../scripts/auth.js"></script>
+  <script src="../scripts/guest.js"></script>
+  <script src="../scripts/app.js"></script>
+</head>
+<body>
+  <iframe id="nav-iframe" src="nav.html" title="Navigation"></iframe>
+  <div class="sky">
+    <img src="../assets/images/cloud.png" class="cloud cloud1" alt="">
+    <img src="../assets/images/cloud.png" class="cloud cloud4" alt="">
+  </div>
+  <div class="page-content">
+    <div class="page-header">
+      <h1>My Goals</h1>
+      <p>Dream it. Set it. Achieve it — one step at a time</p>
+    </div>
+    <div class="stats-row" id="stats-row">
+      <div class="stat-pill">
+        <div class="stat-num" id="stat-total">0</div>
+        <div class="stat-lbl">Total Goals</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num" id="stat-done">0</div>
+        <div class="stat-lbl">Completed</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num" id="stat-pct">0%</div>
+        <div class="stat-lbl">Avg Progress</div>
+      </div>
+    </div>
+    <div class="goals-layout">
+      <div class="card add-goal-card">
+        <h2><span class="icon">✨</span> Add a New Goal</h2>
+        <div class="goal-form-row">
+          <div class="field" style="flex:2">
+            <label for="g-title">Goal Title</label>
+            <input type="text" id="g-title" placeholder="e.g. Run 3x per week">
+          </div>
+          <div class="field">
+            <label for="g-cat">Category</label>
+            <select id="g-cat">
+              <option value="Fitness">Fitness</option>
+              <option value="Wellness">Wellness</option>
+              <option value="Learning">Learning</option>
+              <option value="Social">Social</option>
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+              <option value="Creative">Creative</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="g-date">Deadline</label>
+            <input type="date" id="g-date">
+          </div>
+          <button class="btn btn-primary" id="add-goal-btn" type="button" style="flex-shrink:0;height:40px;margin-top:20px">Add</button>
+        </div>
+      </div>
+
+      <div class="card goals-list-card">
+        <h2><span class="icon">🌸</span> My Goals</h2>
+        <div id="goals-list"></div>
+      </div>
+
+      <div class="card goals-list-card">
+        <h2><span class="icon">✅</span> Completed Goals</h2>
+        <div id="completed-goals-list"></div>
+      </div>
+    </div>
+  </div>
+  <div id="toast"></div>
+<script>
+  if (window.CareQuestAuth) {
+    CareQuestAuth.requireAuth({ allowGuest: true });
+  }
+
+  window.addEventListener("message", function(e) {
+    if (e.data && e.data.type === "nav-toggle") {
+      document.getElementById("nav-iframe").classList.toggle("menu-open", e.data.open);
+    }
+  });
+</script>
+</body>
+</html>

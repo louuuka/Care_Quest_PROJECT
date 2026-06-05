@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../styles/style.css">
+  <script src="../scripts/deploy-config.js"></script>
+  <script src="../scripts/auth.js"></script>
+  
+  <style>
+    html, body {
+      margin: 0; padding: 0;
+      background: transparent;
+      overflow: hidden;
+    }
+    nav {
+      position: relative;
+      top: 0; left: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav_bar">
+      <div class="logo"><img src="../assets/images/logo.png" alt="CareQuest logo" id="log"></div>
+      <ul class="nav_links" id="nav_links">
+        <li><a href="dashboard.html" data-page="dashboard" target="_top">
+          <img src="../assets/images/paw6.png" alt="Home" height="30" width="30">Home</a></li>
+        <li><a href="mood.html" data-page="mood" target="_top">
+          <img src="../assets/images/paw1.png" alt="Mood" height="30" width="30">Mood</a></li>
+        <li><a href="journal.html" data-page="journal" target="_top">
+          <img src="../assets/images/paw3.png" alt="Journal" height="30" width="30">Journal</a></li>
+        <li><a href="tasks.html" data-page="tasks" target="_top">
+          <img src="../assets/images/paw4.png" alt="Tasks" height="30" width="30">Tasks</a></li>
+        <li><a href="habits.html" data-page="habits" target="_top">
+          <img src="../assets/images/paw5.png" alt="Habits" height="30" width="30">Habits</a></li>
+        <li><a href="relax.html" data-page="relax" target="_top">
+          <img src="../assets/images/paw2.png" alt="Relax" height="30" width="30">Relax</a></li>
+        <li><a href="goals.html" data-page="goals" target="_top">
+          <img src="../assets/images/paw7.png" alt="Goals" height="30" width="30">Goals</a></li>
+        <li><a href="insights.html" data-page="insights" target="_top">
+          <img src="../assets/images/paw10.png" alt="Insights" height="30" width="30">Insights</a></li>
+        <li><a href="profile.html" data-page="profile" target="_top">
+          <img src="../assets/images/paw11.png" alt="Profile" height="30" width="30">Profile</a></li>
+      </ul>
+    </div>
+  </nav>
+  <script>
+    const frames = ['../assets/images/logo.png','../assets/images/logosquinting.png','../assets/images/logoeyesshut.png'];
+    let cur = 0;
+    setInterval(() => {
+      cur = (cur + 1) % frames.length;
+      document.getElementById('log').src = frames[cur];
+    }, 266);
+  </script>
+</body>
+</html>

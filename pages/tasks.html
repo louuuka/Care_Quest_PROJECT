@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareQuest - Tasks</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/nav.css">
+  <link rel="stylesheet" href="../styles/tasks.css">
+  <script src="../scripts/deploy-config.js"></script>
+  <script src="../scripts/auth.js"></script>
+  <script src="../scripts/guest.js"></script>
+  <script src="../scripts/app.js"></script>
+</head>
+<body>
+  <iframe id="nav-iframe" src="nav.html" title="Navigation"></iframe>
+  <div class="sky">
+    <img src="../assets/images/cloud.png" class="cloud cloud2" alt="">
+    <img src="../assets/images/cloud.png" class="cloud cloud4" alt="">
+  </div>
+  <div class="page-content">
+    <div class="page-header">
+      <h1>Daily Tasks</h1>
+      <p>Small steps, big progress</p>
+    </div>
+    <div class="card" style="animation: fadeIn 0.5s ease 0.05s both;">
+      <ul class="task-list" id="task-list"></ul>
+      <div class="task-add">
+        <input class="task-input" id="new-task" type="text" placeholder="Add a new task...">
+        <button class="task-add-btn" id="add-task-btn" type="button">+</button>
+      </div>
+    </div>
+  </div>
+<script>
+  if (window.CareQuestAuth) {
+    CareQuestAuth.requireAuth({ allowGuest: true });
+  }
+
+  window.addEventListener("message", function(e) {
+    if (e.data && e.data.type === "nav-toggle") {
+      document.getElementById("nav-iframe").classList.toggle("menu-open", e.data.open);
+    }
+  });
+</script>
+</body>
+</html>

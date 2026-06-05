@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareQuest - Profile</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/nav.css">
+  <link rel="stylesheet" href="../styles/profile.css">
+  <script src="../scripts/deploy-config.js"></script>
+  <script src="../scripts/auth.js"></script>
+  <script src="../scripts/guest.js"></script>
+  <script src="../scripts/app.js"></script>
+</head>
+<body>
+  <iframe id="nav-iframe" src="nav.html" title="Navigation"></iframe>
+  <div class="sky">
+    <img src="../assets/images/cloud.png" class="cloud cloud1" alt="">
+    <img src="../assets/images/cloud.png" class="cloud cloud4" alt="">
+  </div>
+  <div class="page-content">
+    <div class="profile-hero">
+      <div class="profile-avatar" id="profile-avatar">🌸</div>
+      <h2 id="profile-name">Loading...</h2>
+      <p class="joined" id="profile-joined"></p>
+    </div>
+    <div class="card profile-card">
+      <h2><span class="icon"></span> Edit Profile</h2>
+      <p style="font-size:12px;color:var(--sage-light);margin-bottom:14px;">Choose your avatar</p>
+      <div class="avatar-picker" id="avatar-picker">
+        <div class="av-opt" data-av="🌸">🌸</div>
+        <div class="av-opt" data-av="🌻">🌻</div>
+        <div class="av-opt" data-av="🦋">🦋</div>
+        <div class="av-opt" data-av="🌙">🌙</div>
+        <div class="av-opt" data-av="⭐">⭐</div>
+        <div class="av-opt" data-av="🍀">🍀</div>
+        <div class="av-opt" data-av="🌺">🌺</div>
+        <div class="av-opt" data-av="🎀">🎀</div>
+      </div>
+      <div class="field-group">
+        <label for="edit-name">Display Name</label>
+        <input type="text" id="edit-name" placeholder="Your name">
+      </div>
+      <div class="field-group">
+        <label for="edit-bio">Bio</label>
+        <textarea id="edit-bio" rows="3" placeholder="A little about your self-care journey..."></textarea>
+      </div>
+      <button class="btn-save" id="save-profile-btn" type="button">Save Changes</button>
+    </div>
+    <div class="card danger-card">
+      <h2><span class="icon"></span> Account</h2>
+      <p style="font-size:13px;color:var(--sage-light);margin-bottom:8px;">
+        Manage your data and account settings.
+      </p>
+      <button class="btn-danger" id="clear-data-btn" type="button">Clear All My Data</button>
+      <button class="btn-danger" id="logout-btn" type="button">Log Out</button>
+    </div>
+  </div>
+<script>
+  if (window.CareQuestAuth) {
+    CareQuestAuth.requireAuth({ allowGuest: true });
+  }
+
+  if (window.CareQuestAuth && CareQuestAuth.isGuestMode()) {
+    const profileNameEl = document.getElementById('profile-name');
+    const profileAvatarEl = document.getElementById('profile-avatar');
+    const profileJoinedEl = document.getElementById('profile-joined');
+    const editNameEl = document.getElementById('edit-name');
+    const editBioEl = document.getElementById('edit-bio');
+    if (profileNameEl && profileAvatarEl && profileJoinedEl && editNameEl && editBioEl) {
+      profileNameEl.textContent = 'Guest';
+      profileAvatarEl.textContent = '🌸';
+      profileJoinedEl.textContent = 'Guest mode: your progress will not be saved';
+      editNameEl.value = 'Guest';
+      editBioEl.value = 'Browsing in guest mode';
+    }
+  }
+
+  window.addEventListener("message", function(e) {
+    if (e.data && e.data.type === "nav-toggle") {
+      document.getElementById("nav-iframe").classList.toggle("menu-open", e.data.open);
+    }
+  });
+</script>
+</body>
+</html>
